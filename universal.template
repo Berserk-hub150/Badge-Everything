@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Badge Everything | Leaderboard Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#0d1016;color:#f5f7fc;font:15px/1.5 system-ui;margin:0}main{max-width:1070px;margin:auto;padding:32px 22px}header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #293142;padding-bottom:22px}a,b{color:#73e8bb}b{letter-spacing:1.6px;font:700 13px monospace}h1{font-size:clamp(35px,5vw,62px);letter-spacing:-.06em;line-height:1;margin:38px 0 14px}p,label,summary{color:#bcc5d5}section{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin:27px 0}article{padding:24px;border:1px solid #303747;background:#161a24;border-radius:20px;min-width:0}label{display:block;font-size:14px;margin:13px 0}.row label{flex:1;min-width:125px}input,select,textarea,button{display:block;width:100%;margin:5px 0;padding:11px;border:1px solid #353d51;border-radius:9px;background:#0d1016;color:white;font:inherit;min-width:0}input[type=color]{height:46px;padding:5px}button{background:#71e6ba;color:#101827;font-weight:700;cursor:pointer}button:disabled{opacity:.42;cursor:default}#stage{min-height:145px;background:radial-gradient(#303846 1px,transparent 1px) 0 0/14px 14px #0e1119;display:grid;place-items:center;margin:15px 0;border-radius:12px;grid-template-columns:minmax(0,1fr)}img{max-width:96%}textarea{font:13px/1.5 monospace;resize:vertical}#status{overflow-wrap:anywhere;color:#f8cc83}summary{cursor:pointer}details{margin:13px 0}button.alt{background:#242d42;color:#cfdaee}#map{border-top:1px solid #303747;padding-top:18px;margin-top:22px}@media(max-width:740px){section{grid-template-columns:minmax(0,1fr)}main{padding:14px}article{padding:16px}}
+</style>
+<main><header><b>↗ BADGE EVERYTHING</b><a href="studio.html">LeetCode, GitHub & more ↗</a></header>
+<h1>Leaderboard to badge.</h1><p>Bring a public table, a data export or a JSON feed. Find your name and take your rank to GitHub.</p>
+<section><article><b>01 / SOURCE</b>
+<label>Source type<select id="type"><option value="live">Public URL · refreshable</option><option value="local">Paste or upload · snapshot</option></select></label>
+<div id="live"><label>Data URL<input type="url" id="url" placeholder="https://example.org/standings"></label></div>
+<div id="local" hidden><label>CSV, TSV, JSON or HTML<input type="file" id="file" accept=".csv,.tsv,.json,.html,.htm,.txt"></label><textarea rows="5" aria-label="Leaderboard data" id="raw" placeholder="Paste rows here, including the header"></textarea></div>
+<label>Leaderboard link for the badge<input type="url" id="source" placeholder="Optional for live URLs"></label>
+<details><summary>JSON path or table number</summary><label>Path to records<input id="path" placeholder="data.standings"></label><label>HTML table number<input id="table" type="number" min="1" value="1"></label></details>
+<button id="read">Read leaderboard →</button><button class="alt" id="example">Try Express contributors</button>
+<div id="map"><b>02 / MATCH</b>
+<div class="row"><label>Name or ID column<select id="player"></select></label><label>Your exact name or ID<input id="user"></label></div>
+<div class="row"><label>Ranking method<select id="method"><option value="rank">Use published place</option><option value="high">Highest score first</option><option value="low">Lowest score first</option></select></label><label>Place or score column<select id="column"></select></label></div>
+<button id="go">Generate badge ↗</button></div></article>
+<article><b>03 / EXPORT</b><div id="stage"><img id="image" alt="Your preview will appear here"></div>
+<p role="status" id="status">Use a public HTTPS source. No login or cookies are sent.</p>
+<label>Badge title<input id="label" maxlength="28" value="Leaderboard"></label>
+<label>Filename without .svg<input id="id" value="my-rank"></label>
+<div class="row"><label>Accent<input type="color" id="color" value="#71e6ba"></label><label>Theme<select id="theme"><option>dark</option><option>light</option></select></label></div>
+<button id="save" disabled>Download SVG</button><label>README Markdown<textarea id="md" rows="3" readonly></textarea></label>
+<button class="alt" id="copy" disabled>Copy Markdown</button>
+<label>Entry for badges.json<textarea id="config" rows="7" readonly></textarea></label>
+<p>Save the SVG in <code>badges/</code> next to your README. For daily updates, use a live URL and the GitHub Actions workflow.</p>
+<details><summary>What if my site blocks requests?</summary><p>Copy the visible table with its header into snapshot mode, or download a CSV. For live updates, use a public JSON or CSV feed. If only the browser blocks it, use a local export with identical columns to configure the feed, then test with Node.js. Do not paste credentials.</p></details>
+</article></section></main>
+<script>/*APP*/</script></html>

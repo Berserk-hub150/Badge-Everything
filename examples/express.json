@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "board",
+    "id": "express",
+    "label": "Express contributors",
+    "url": "https://api.github.com/repos/expressjs/express/contributors?per_page=30",
+    "source": "https://github.com/expressjs/express/graphs/contributors",
+    "player": "login",
+    "user": "tj",
+    "column": "contributions",
+    "method": "high",
+    "color": "#71e6ba"
+  }
+]
